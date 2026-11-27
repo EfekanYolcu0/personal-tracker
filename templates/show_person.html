@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}{{ person.name }} - Takip Uygulaması{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 text-dark">{{ person.name }}</h5>
+                <a href="{{ url_for('edit_person', person_id=person.id) }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-pencil"></i> Düzenle
+                </a>
+            </div>
+            <div class="card-body">
+                {% if person.nickname %}
+                <p class="lead text-muted">@{{ person.nickname }}</p>
+                {% endif %}
+                <span class="badge badge-category mb-3">{{ person.category }}</span><br><br>
+                {% if person.notes %}
+                <p>{{ person.notes }}</p>
+                {% endif %}
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item border-0">
+                    <a href="{{ url_for('add_record', person_id=person.id) }}" class="btn btn-primary w-100">
+                        <i class="bi bi-calendar-plus me-2"></i>Takip Kaydı Ekle
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h5 class="mb-0 text-dark"><i class="bi bi-clock-history me-2"></i>Takip Kayıtları</h5>
+            </div>
+            <div class="card-body p-0">
+                {% if records %}
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        {% for record in records %}
+                        <div class="border-bottom p-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <span class="badge status-{{ record.status|lower }} status-yok: status-yok, status-var: status-var, status-bekliyor: status-bekliyor }}">
+                                    {{ record.status }}
+                                </span>
+                                <small class="text-muted">{{ record.date.strftime('%d.%m.%Y') }}</small>
+                            </div>
+                            {% if record.notes %}
+                            <p class="card-text text-muted small mt-1">{{ record.notes[:60] }}</p>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="bi bi-calendar-minus display-4 text-muted mb-2"></i>
+                    <p class="text-muted mb-0">Henüz takip kaydı eklenmedi</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-2"></i> Ana Sayfaya Dön
+    </a>
+</div>
+{% endblock %}

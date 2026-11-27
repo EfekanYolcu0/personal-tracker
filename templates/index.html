@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Ana Sayfa - Takip Uygulaması{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2 class="fw-bold mb-2">Merhaba! 👋</h2>
+        <p class="text-muted mb-0">Kişilerinizi günlük takip için hep yanınızda tutun</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-4">
+        <div class="stat-card">
+            <h1>{{ persons_count }}</h1>
+            <p>Takip edilen kişi</p>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-primary">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-calendar-check display-4 text-primary mb-3"></i>
+                <h5 class="card-title mb-2">Bugünün Takvimi</h5>
+                {% if pending %}
+                    <p class="card-text mb-0 fw-bold">{{ pending|length }} kişi için takip var</p>
+                    <a href="{{ url_for('persons') }}" class="btn btn-outline-primary btn-sm mt-2">Hemen kontrol et</a>
+                {% else %}
+                    <p class="card-text mb-0 text-success fw-bold">✓ TAMAMLANDI!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-success">
+            <div class="card-body text-center p-4">
+                <i class="bi bi-arrow-counterclockwise display-4 text-success mb-3"></i>
+                <h5 class="card-title mb-2">Haftalık Özet</h5>
+                <p class="card-text text-muted mb-0">Haftalık takip raporları</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white">
+        <h5 class="mb-0 text-dark"><i class="bi bi-people me-2"></i>Takip Listesi</h5>
+    </div>
+    <div class="card-body">
+        {% if persons %}
+            {% for person in persons %}
+            <div class="person-card p-4 mb-3">
+                <div class="row align-items-center">
+                    <div class="col">
+                        <h5 class="card-title mb-1">{{ person.name }}</h5>
+                        {% if person.nickname %}
+                            <small class="text-muted">@{{ person.nickname }}</small>
+                        {% endif %}
+                        <br>
+                        <span class="badge badge-category">{{ person.category }}</span>
+                    </div>
+                    <div class="col-auto">
+                        <a href="{{ url_for('show_person', person_id=person.id) }}" class="btn btn-outline-primary btn-sm me-2">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{{ url_for('edit_person', person_id=person.id) }}" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-center py-5">
+                <i class="bi bi-person-plus display-1 text-muted mb-3"></i>
+                <h5 class="text-muted mb-3">Henüz kişi eklenmedi</h5>
+                <p class="text-muted mb-4">İlk kişinizi ekleyerek takibe başlayın</p>
+                <a href="{{ url_for('add_person') }}" class="btn btn-primary">
+                    <i class="bi bi-person-plus me-2"></i>İlk Kişiyi Ekle
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Ana Sayfa{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2 class="fw-bold mb-2 text-dark">Görevleriniz</h2>
+        <p class="text-muted mb-0">Plan yapın, takip edin, tamamlayın</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-number">{{ stats.total }}</div>
+            <div class="stat-label">Toplam</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-number" style="color: #3b82f6;">{{ stats.active }}</div>
+            <div class="stat-label">Aktif</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-number" style="color: #22c55e;">{{ stats.completed }}</div>
+            <div class="stat-label">Tamamlanan</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-box">
+            <div class="stat-number" style="color: #d97706;">{{ stats.completion_rate }}%</div>
+            <div class="stat-label">Tamamlanma</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-3">
+    <div class="col">
+        <h5 class="mb-3 text-dark">🟢 Aktif Görevler</h5>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    {% for task in tasks %}
+    <div class="col-lg-6 col-xl-4">
+        <div class="card task-item p-3">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="badge badge-{{ task.status }}">{{ 'Aktif' if task.status == 'active' else 'Tamamlandı' }}</span>
+                <span class="badge badge-{{ task.priority }}">{{ task.priority|upper }}</span>
+            </div>
+            <h6 class="card-title text-dark mb-2">{{ task.title }}</h6>
+            {% if task.due_date %}
+            <small class="text-muted mb-2"><i class="bi bi-calendar"></i></small>
+            {% endif %}
+            <div class="d-flex gap-2 mt-3">
+                <a href="{{ url_for('toggle_status', task_id=task.id) }}" class="btn btn-sm btn-outline-{{ 'secondary' if task.status == 'completed' else 'success' }}">
+                    {% if task.status == 'completed' %}Ertelle{% else %}✓ Tamamla{% endif %}
+                </a>
+                <a href="{{ url_for('edit_task', task_id=task.id) }}" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-pencil"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col">
+        <div class="card text-center p-5">
+            <h5 class="empty-state mb-3">Görev ekle</h5>
+            <p class="text-muted mb-0">İlk görevünüzü eklemek için + düğmesine tıklayın</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mb-4">
+    <div class="col">
+        <h5 class="mb-3 text-dark">✅ Tamamlanan Görevler</h5>
+        <a href="{{ url_for('completed_tasks') }}" class="btn btn-sm btn-outline-secondary">Tümünü gör</a>
+    </div>
+</div>
+{% endblock %}
